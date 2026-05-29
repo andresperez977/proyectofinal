@@ -1,7 +1,17 @@
 package com.fp.demo.domain;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import lombok.Data;
+//annotation @Entity associates a class with a table in the database
+@Entity
+//@Data annotation indicates lombok library tht generates getters and setters for this class
+@Data
 public class User {
-
+@Id
+@GeneratedValue(strategy = GenerationType.IDENTITY)
 	//field 
 	private Long id;
 	private String name;
@@ -12,91 +22,16 @@ public class User {
 	private String age;
 	private String gender;
 	private String city;
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
-	public double getBalance() {
-		return balance;
-	}
-
-	public void setBalance(double balance) {
-		this.balance = balance;
-	}
-
-	public String getEmail() {
-		return email;
-	}
-
-	public void setEmail(String email) {
-		this.email = email;
-	}
-
-	public int getPhone() {
-		return phone;
-	}
-
-	public void setPhone(int phone) {
-		this.phone = phone;
-	}
-
-	public String getAge() {
-		return age;
-	}
-
-	public void setAge(String age) {
-		this.age = age;
-	}
-
-	public String getGender() {
-		return gender;
-	}
-
-	public void setGender(String gender) {
-		this.gender = gender;
-	}
-
-	public String getCity() {
-		return city;
-	}
-
-	public void setCity(String city) {
-		this.city = city;
-	}
-
-	public String getPassword() {
-		return password;
-	}
-
-	public void setPassword(String password) {
-		this.password = password;
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
-	public String getName() {
-		return name;
-		
-	}
-	public User(Long id, String name, String password, double balance, String email,int phone, String age,String gender,String city) {
-		this.id=id;
-		this.name = name;
-		this.password = password;
-		this.balance = balance;
-		this.email= email;
-		this.phone= phone;
-		this.age= age;
-		this.gender= gender;
-		this.city=city;
-	}
+	
+	
 
 	public User(long id2) {
+		// TODO Auto-generated constructor stub
+	}
+
+
+
+	public User() {
 		// TODO Auto-generated constructor stub
 	}
 

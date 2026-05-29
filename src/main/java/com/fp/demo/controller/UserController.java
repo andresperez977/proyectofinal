@@ -37,6 +37,6 @@ public class UserController {
 		List<User> users = new ArrayList<User>();
 		users.add(new User(1));
 		users.add(new User(2));
-		return users  ;
+		return users ;
 	}
 }
