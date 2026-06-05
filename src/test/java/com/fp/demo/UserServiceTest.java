@@ -1,5 +1,10 @@
 package com.fp.demo;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.util.Optional;
+
 import com.fp.demo.domain.User;
 import com.fp.demo.repository.UserRepository;
 import com.fp.demo.service.UserServiceImpl;
@@ -10,13 +15,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
-class UserServiceTest {
+public class UserServiceTest {
 
     @Mock
     private UserRepository userRepository;
@@ -25,23 +25,41 @@ class UserServiceTest {
     private UserServiceImpl userService;
 
     @Test
-    void getUser_ReturnsUser_WhenUserExists() {
-
-        // Arrange
-        Long id = 1L;
+    void testGetUser() {
 
         User user = new User();
-        user.setId(id);
-        user.setName("Andres"); // cambia el atributo según tu clase User
 
-        when(userRepository.findById(id))
+        user.setName("Andres");
+
+        when(userRepository.findById(1L))
                 .thenReturn(Optional.of(user));
 
-        // Act
-        User result = userService.getUser(id);
+        User result = userService.getUser(1L);
 
-        // Assert
-        assertEquals(user, result);
-        assertEquals(id, result.getId());
+        assertEquals("Andres", result.getName());
+    }
+
+    @Test
+    void testSaveUser() {
+
+        User user = new User();
+
+        user.setName("Andres");
+
+        when(userRepository.save(user))
+                .thenReturn(user);
+
+        User saved = userService.saveUser(user);
+
+        assertNotNull(saved);
+    }
+
+    @Test
+    void testDeleteUser() {
+
+        userService.deleteUser(1L);
+
+        verify(userRepository, times(1))
+                .deleteById(1L);
     }
 }

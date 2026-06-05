@@ -1,17 +1,15 @@
 package com.fp.demo.service;
 
+import java.util.List;
 import com.fp.demo.domain.User;
-
-/**
- * service layer : it is in charge of business logic
-* @author Andrés
-* 2 jun 2026
- */
 
 public interface UserService {
 
-	User getUser(long id);
+    List<User> getAllUsers();
 
-	User saveUser(User user);
+    User getUser(long id);
 
+    User saveUser(User user);
+
+    void deleteUser(Long id);
 }

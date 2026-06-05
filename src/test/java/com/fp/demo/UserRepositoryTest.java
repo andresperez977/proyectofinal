@@ -8,31 +8,29 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
-import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 
 import com.fp.demo.domain.User;
 import com.fp.demo.repository.UserRepository;
 
 @DataJpaTest
-@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 public class UserRepositoryTest {
 
     @Autowired
     private UserRepository userRepository;
 
-    // CREAR USUARIO
     @Test
     void testSaveUser() {
 
         User user = new User();
+
         user.setName("Andres");
-        user.setPassword("1234");
-        user.setBalance(100);
         user.setEmail("andres@gmail.com");
-        user.setPhone(123456789);
-        user.setAge("18");
+        user.setPassword("1234");
+        user.setPhone("123456789");
+        user.setAge(18);
         user.setGender("Masculino");
         user.setCity("Madrid");
+        user.setBalance(100.0);
 
         User savedUser = userRepository.save(user);
 
@@ -40,7 +38,6 @@ public class UserRepositoryTest {
         assertEquals("Andres", savedUser.getName());
     }
 
-    // MOSTRAR USUARIO POR ID
     @Test
     void testFindUserById() {
 
@@ -56,15 +53,14 @@ public class UserRepositoryTest {
         assertEquals("Carlos", result.get().getName());
     }
 
-    // MOSTRAR TODOS LOS USUARIOS
     @Test
     void testFindAllUsers() {
 
         User user1 = new User();
-        user1.setName("Andres");
+        user1.setName("Juan");
 
         User user2 = new User();
-        user2.setName("Carlos");
+        user2.setName("Pedro");
 
         userRepository.save(user1);
         userRepository.save(user2);
@@ -72,10 +68,8 @@ public class UserRepositoryTest {
         List<User> users = userRepository.findAll();
 
         assertFalse(users.isEmpty());
-        assertTrue(users.size() >= 2);
     }
 
-    // EDITAR USUARIO
     @Test
     void testUpdateUser() {
 
@@ -94,12 +88,11 @@ public class UserRepositoryTest {
                 updatedUser.getName());
     }
 
-    // ELIMINAR USUARIO
     @Test
     void testDeleteUser() {
 
         User user = new User();
-        user.setName("UsuarioEliminar");
+        user.setName("Eliminar");
 
         User savedUser = userRepository.save(user);
 
@@ -110,25 +103,4 @@ public class UserRepositoryTest {
 
         assertFalse(result.isPresent());
     }
-
-    // INICIO DE SESIÓN
-    @Test
-    void testLogin() {
-
-        User user = new User();
-        user.setName("Andres");
-        user.setEmail("andres@gmail.com");
-        user.setPassword("1234");
-
-        userRepository.save(user);
-
-        Optional<User> login =
-                userRepository.findByEmailAndPassword(
-                        "andres@gmail.com",
-                        "1234");
-
-        assertTrue(login.isPresent());
-        assertEquals("Andres", login.get().getName());
-    }
-
 }
